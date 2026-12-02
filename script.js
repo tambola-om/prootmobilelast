@@ -12,6 +12,7 @@
 // CORRIGÉ : Annulation des gestes mains en mode miroir (règle absolue)
 // CORRIGÉ : Bouton traduction fonctionnel
 // OPTIMISÉ : compactPrompt() branché, \n superflus retirés, doublons supprimés
+// SUPPRIMÉ : Couleurs des paumes (peinture, poudre, lien avec la tenue) - masquage caméra conservé
 
 console.log("🚀 Chargement de script.js - Version FUSIONNÉE ULTIME COMPACTÉE...");
 
@@ -490,10 +491,6 @@ class PromptGenerator {
 
         this.userData = {
             country: countryKey,
-          leftPalmColor: document.getElementById('leftPalmColor')?.value || '#ff0000',
-rightPalmColor: document.getElementById('rightPalmColor')?.value || '#000000',
-leftPalmColorName: this.getColorName(document.getElementById('leftPalmColor')?.value || '#ff0000'),
-rightPalmColorName: this.getColorName(document.getElementById('rightPalmColor')?.value || '#000000'),
 startingOutfit: {
     top: document.getElementById('startingTop')?.value || '',
     bottom: document.getElementById('startingBottom')?.value || '',
@@ -716,21 +713,7 @@ RENDU PHOTOGRAPHIQUE AUTHENTIQUE :
 Expression ${seductionPhrase} : elle joue avec le spectateur, le captive, le séduit
 Regards complices et coquins
 
-🖐️🖐️🖐️ MAINS PEINTES - VISIBLES PENDANT TOUTE LA PARTIE 1 🖐️🖐️🖐️
-COULEURS ANNONÇATRICES (RESTENT VISIBLES EN PERMANENCE) :
-- Paume GAUCHE : peinture ${this.userData.leftPalmColorName} (COULEUR RESTE VISIBLE)
-- Paume DROITE : peinture ${this.userData.rightPalmColorName} (COULEUR RESTE VISIBLE)
-- Poudre scintillante sur les doigts (VISIBLE À CHAQUE MOUVEMENT)
-- Les deux couleurs restent parfaitement distinctes et ne se mélangent PAS
-- ELLE GARDE SES MAINS VISIBLES PENDANT TOUTE LA DANSE
-- Elle joue avec ses mains face caméra, les tourne, les admire - LES COULEURS RESTENT
-- Ces deux couleurs annoncent les teintes dominantes de sa future tenue
-
-⚠️ IMPORTANT - PENDANT TOUTE LA PARTIE 1 :
-- LES COULEURS DES PAUMES SONT VISIBLES EN PERMANENCE
-- JAMAIS les couleurs ne disparaissent ou ne s'effacent
-- La peinture reste INTACTE et VIBRANTE du début à la fin
-- Même quand elle danse, les paumes colorées sont TOUJOURS visibles
+MAINS VISIBLES : elle garde ses mains visibles pendant toute la danse.
 
 ${this.userData.startingOutfit.top ? `TENUE DE DÉPART (SERA COMPLÈTEMENT REMPLACÉE) :
 - Haut : ${this.userData.startingOutfit.top}${this.userData.startingOutfit.bottom ? `\n- Bas : ${this.userData.startingOutfit.bottom}` : ''}${this.userData.startingOutfit.details ? `\n- Détails : ${this.userData.startingOutfit.details}` : ''}
@@ -739,12 +722,10 @@ ${this.userData.startingOutfit.top ? `TENUE DE DÉPART (SERA COMPLÈTEMENT REMPL
 DANSE AVANT TRANSFORMATION - MOUVEMENTS PRÉCIS :
 La personne exécute une danse ${country.dance} sensuelle et ${seductionPhrase} :
     - ${danceMovesText}
-    - Elle montre RÉGULIÈREMENT ses paumes colorées à la caméra
-    - Les couleurs ${this.userData.leftPalmColorName} et ${this.userData.rightPalmColorName} sont TOUJOURS visibles
+    - Elle montre RÉGULIÈREMENT ses mains à la caméra
 
 GESTES DE SÉDUCTION :
-${gesturesText}- Elle tend SES MAINS PEINTES vers la caméra pour bien montrer les couleurs
-- Les paumes colorées restent VISIBLES dans tous ses gestes
+${gesturesText}- Elle tend ses mains vers la caméra dans un geste théâtral
 
 JEUX DE REGARDS :
 - Elle fixe la caméra droit dans les yeux
@@ -763,7 +744,7 @@ ${floatingTexts}`;
 ÉTAPE 4 (6.0s) : FIN PARTIE 1 - Écran blanc
 IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se change et son clone apparaît. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
         } else {
-            part1Text += `TRANSITION STANDARD : au moment le plus intense de sa danse, elle rapproche ses mains peintes de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image, cachant complètement la vue pendant la fin de cette première partie. IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
+            part1Text += `TRANSITION STANDARD : au moment le plus intense de sa danse, elle rapproche ses mains de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image, cachant complètement la vue pendant la fin de cette première partie. IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
         }
 
         return part1Text;
@@ -960,11 +941,10 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
 7. GESTES DIRECTS : ${this.userData.gestures.bisous ? 'BISOUS' : ''} ${this.userData.gestures.viens ? 'et VIENS' : ''}
 8. TENUE DÉPART REMPLACÉE : Pendant le flash
 9. CHEVEUX ${this.userData.enableFluo ? 'FLUO' : 'NATURELS'}
-10. COULEURS ANNONÇATRICES : ${this.userData.leftPalmColorName} et ${this.userData.rightPalmColorName}
-11. MOUVEMENTS PRÉCIS : Danse synchronisée
-12. INSPIRATION : ${country.name} - ${country.dance}
-13. TRANSFORMATION DÉJÀ ACCOMPLIE : Rien ne change pendant la PARTIE 2
-14. FINALE SPECTACULAIRE : Moment fort de la vidéo (dernière seconde)${avatarLine}${animalLine}${animalBabyLine}${mirrorLine}${selfieLine}${specialLine}`;
+10. MOUVEMENTS PRÉCIS : Danse synchronisée
+11. INSPIRATION : ${country.name} - ${country.dance}
+12. TRANSFORMATION DÉJÀ ACCOMPLIE : Rien ne change pendant la PARTIE 2
+13. FINALE SPECTACULAIRE : Moment fort de la vidéo (dernière seconde)${avatarLine}${animalLine}${animalBabyLine}${mirrorLine}${selfieLine}${specialLine}`;
     }
 
     generateFullPrompt() {
@@ -1179,13 +1159,6 @@ function attachEvents() {
     document.getElementById('clearPrompt')?.addEventListener('click', function() {
         document.getElementById('promptDisplay').innerHTML = '';
         window.lastPrompts = null;
-    });
-    document.getElementById('suggestColors')?.addEventListener('click', function() {
-        const selected = document.querySelector('.character-card.selected');
-        if (!selected) { alert('Sélectionnez d\'abord un personnage'); return; }
-        const country = countries[selected.dataset.country];
-        document.getElementById('leftPalmColor').value = country.palmColors.left;
-        document.getElementById('rightPalmColor').value = country.palmColors.right;
     });
     document.getElementById('generateOutfit')?.addEventListener('click', function() {
         const selected = document.querySelector('.character-card.selected');
