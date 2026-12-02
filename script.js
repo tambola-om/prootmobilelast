@@ -143,7 +143,7 @@ class PromptGenerator {
 
         if (animalBabyModeEnabled) {
             return `FINALE SPÉCIALE MODE CÂLIN (dernière seconde) :
-À LA SECONDE 5 EXACTEMENT (dernière seconde de la vidéo) :
+À LA SECONDE 4 EXACTEMENT (dernière seconde de la vidéo) :
 - Elle serre ${animalNom} TRÈS FORT contre elle dans un dernier CÂLIN intense
 - Elle pose sa joue sur sa tête, FERME LES YEUX avec un sourire de pur bonheur
 - Puis elle OUVRE LENTEMENT LES YEUX vers la CAMÉRA, regard SÉDUCTEUR et COMPLICE
@@ -168,7 +168,7 @@ class PromptGenerator {
         if (document.getElementById('finalEpaule')?.checked) finaleGestures.push('elle DÉCOUVRE LENTEMENT SON ÉPAULE en faisant glisser le tissu');
         if (document.getElementById('finalCheveux')?.checked) finaleGestures.push('elle REJETTE SES CHEVEUX EN ARRIÈRE d\'un geste lent et sensuel');
 
-        if (finaleGestures.length === 0) return 'elle envoie un dernier bisou du bout des doigts, suivit d\'un clin d\'œil complice';
+        if (finaleGestures.length === 0) return 'elle envoie un dernier bisou du bout des doigts, suivi d\'un clin d\'œil complice';
         if (finaleGestures.length === 1) return finaleGestures[0];
         const lastGesture = finaleGestures.pop();
         if (finaleGestures.length === 1) return finaleGestures[0] + ' puis ' + lastGesture;
@@ -391,7 +391,7 @@ class PromptGenerator {
         babyText += `🐾 COMPORTEMENT DE L'ANIMAL : ${animalType === 'chiot'
             ? 'remue la queue frénétiquement, lèche son visage avec sa petite langue, se blottit contre sa poitrine'
             : 'ronronne fort contre elle, frotte sa tête contre son cou, se love dans le creux de ses bras'}.\n`;
-        babyText += `⏱️ CHRONOLOGIE (6 secondes) : 0-1s révélation (elle tient DÉJÀ l'animal), 1-2s présentation face caméra, 2-3s câlins joue contre sa tête, 3-4s danse DOUCE avec lui, 4-5s bisous et jeux, 5-6s FINALE dernier câlin + regard caméra + FREEZE.\n`;
+        babyText += `⏱️ CHRONOLOGIE (5 secondes) : 0-1s révélation (elle tient DÉJÀ l'animal), 1-2s présentation face caméra, 2-3s câlins et danse DOUCE avec lui, 3-4s bisous et jeux, 4-5s FINALE dernier câlin + regard caméra + FREEZE.\n`;
         babyText += `${intensity === 'tendre' ? '🎯 INTENSITÉ : TENDRE' : intensity === 'joueur' ? '🎯 INTENSITÉ : JOUEUR' : '🎯 INTENSITÉ : MIXTE'}\n`;
         babyText += `${positions === 'variees' ? '📍 POSITIONS : VARIÉES' : positions === 'fixe' ? '📍 POSITIONS : FIXE' : '📍 POSITIONS : DYNAMIQUES'}\n`;
         return babyText;
@@ -414,12 +414,12 @@ class PromptGenerator {
             mirrorText += `🚫 RÈGLE ABSOLUE - AUCUN BAISER ENTRE LES CLONES : ${mirrorData.regle_absolue.consigne}. Contacts autorisés : ${mirrorData.regle_absolue.contacts_autorises.join(', ')}.\n`;
         }
 
-        mirrorText += `✨ PARTIE 2 - LE DUO FACE CAMÉRA (6 secondes) :\n`;
+        mirrorText += `✨ PARTIE 2 - LE DUO FACE CAMÉRA (5 secondes) :\n`;
         mirrorText += `SECONDE 0-1 : Les DEUX femmes côte à côte, FACE CAMÉRA\n`;
         mirrorText += `SECONDE 1-2 : PRÉSENTATION - se regardent, sourient, se prennent la main\n`;
-        mirrorText += `SECONDE 2-4 : DANSE À DEUX - style ${duo.name}\n`;
-        mirrorText += `SECONDE 4-5 : MONTÉE DE TENSION - se rapprochent\n`;
-        mirrorText += `SECONDE 5-6 : FINALE - ${poseFinale === 'cote_a_cote' ? 'côte à côte, main dans la main' : 'pose choisie'}\n`;
+        mirrorText += `SECONDE 2-3 : DANSE À DEUX - style ${duo.name}\n`;
+        mirrorText += `SECONDE 3-4 : MONTÉE DE TENSION - se rapprochent\n`;
+        mirrorText += `SECONDE 4-5 : FINALE - ${poseFinale === 'cote_a_cote' ? 'côte à côte, main dans la main' : 'pose choisie'}\n`;
         mirrorText += `💡 RAPPELS : Les DEUX femmes sont IDENTIQUES, transition pendant le flash blanc\n`;
         return mirrorText;
     }
@@ -481,7 +481,7 @@ class PromptGenerator {
         const danceStyle = document.getElementById('selfieDanceStyle')?.value || 'sensuelle';
         const danceDesc = selfieDances[danceStyle]?.description || 'ondulations sensuelles';
 
-        return `c'est un selfie son bras reste tendue${dialoguePart ? ` elle dit${dialoguePart}` : ''} en dansant (${danceDesc}). 🎬 INSTRUCTION SPÉCIALE - FINALE SELFIE (dernière seconde) : À LA SECONDE 5 EXACTEMENT, elle rapproche son visage TRÈS LENTEMENT de l'objectif, ses lèvres s'approchent jusqu'à TOUCHER l'objectif, les lèvres viennent COLLER à l'objectif, ON VOIT LES DÉTAILS ULTRA-MACRO DES LÈVRES (ridules, brillant, humidité, texture), les lèvres BOUCHENT COMPLÈTEMENT L'OBJECTIF, l'écran devient NOIR, FIN DE LA PARTIE 1. IMPORTANT - TRANSITION VERS LA PARTIE 2 : pendant cet écran noir, elle pose son téléphone, la PARTIE 2 commencera avec un angle de caméra FIXE (téléphone posé), ses deux mains sont LIBRES pour danser.`;
+        return `c'est un selfie son bras reste tendue${dialoguePart ? ` elle dit${dialoguePart}` : ''} en dansant (${danceDesc}). 🎬 INSTRUCTION SPÉCIALE - FINALE SELFIE (dernière seconde) : À LA SECONDE 4 EXACTEMENT, elle rapproche son visage TRÈS LENTEMENT de l'objectif, ses lèvres s'approchent jusqu'à TOUCHER l'objectif, les lèvres viennent COLLER à l'objectif, ON VOIT LES DÉTAILS ULTRA-MACRO DES LÈVRES (ridules, brillant, humidité, texture), les lèvres BOUCHENT COMPLÈTEMENT L'OBJECTIF, l'écran devient NOIR, FIN DE LA PARTIE 1. IMPORTANT - TRANSITION VERS LA PARTIE 2 : pendant cet écran noir, elle pose son téléphone, la PARTIE 2 commencera avec un angle de caméra FIXE (téléphone posé), ses deux mains sont LIBRES pour danser.`;
     }
 
     // ===== COLLECTE DES DONNÉES =====
@@ -622,7 +622,7 @@ finalOutfit: document.getElementById('finalOutfitDescription')?.value || '',
 
         const floatingTexts = this.generateFloatingWords('part1');
 
-        let part1Text = `Une transition de danse synchronisée à haute énergie en 4k, basée sur l'image fournie - PREMIÈRE PARTIE de 6 secondes.
+        let part1Text = `Une transition de danse synchronisée à haute énergie en 4k, basée sur l'image fournie - PREMIÈRE PARTIE de 5 secondes.
 
 LE SUJET :
 - Femme magnifique, totalement silencieuse - elle ne parle pas, elle danse uniquement
@@ -738,13 +738,13 @@ ${floatingTexts}`;
         // ===== TRANSITION =====
         if (this.userData.mirrorMode.enabled) {
             part1Text += `🪞 TRANSITION MIROIR DIRECTE (dernière seconde) :
-ÉTAPE 1 (5.0s) : Elle se RETOURNE vers le miroir (mouvement lent)
-ÉTAPE 2 (5.3s) : Elle POSE SA MAIN À PLAT sur le miroir
-ÉTAPE 3 (5.5s) : FLASH DE LUMIÈRE BLANCHE (très bref, 0.5 seconde)
-ÉTAPE 4 (6.0s) : FIN PARTIE 1 - Écran blanc
+ÉTAPE 1 (4.0s) : Elle se RETOURNE vers le miroir (mouvement lent)
+ÉTAPE 2 (4.3s) : Elle POSE SA MAIN À PLAT sur le miroir
+ÉTAPE 3 (4.5s) : FLASH DE LUMIÈRE BLANCHE (très bref, 0.5 seconde)
+ÉTAPE 4 (5.0s) : FIN PARTIE 1 - Écran blanc
 IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se change et son clone apparaît. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
         } else {
-            part1Text += `TRANSITION STANDARD : au moment le plus intense de sa danse, elle rapproche ses mains de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image, cachant complètement la vue pendant la fin de cette première partie. IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commencera avec le résultat FINAL déjà visible.`;
+            part1Text += `CHRONOLOGIE PARTIE 1 (5 secondes) : SECONDES 0 à 4 elle danse face caméra avec l'image de référence. TRANSITION STANDARD : À LA 4e SECONDE, au moment le plus intense de sa danse, elle rapproche ses mains de l'objectif dans un geste théâtral et sensuel, les plaquant contre la caméra pour masquer entièrement l'image jusqu'à la fin de la partie 1 (seconde 4 à 5). IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : pendant que les mains cachent l'objectif, elle se change COMPLÈTEMENT. La PARTIE 2 commence quand les mains s'écartent de l'objectif : elle CONTINUE À DANSER, DÉJÀ TRANSFORMÉE.`;
         }
 
         return part1Text;
@@ -868,8 +868,9 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         }
 
         // Assemblage par blocs (évite les \n\n entre sections vides)
+        const hasFantasy = !!fantasyModes;
         const blocks = [];
-        blocks.push(`Suite de la transition - DEUXIÈME PARTIE de 6 secondes.`);
+        blocks.push(`Suite de la transition - DEUXIÈME PARTIE de 5 secondes (durée totale de la vidéo : 10 secondes).`);
         blocks.push(`CONTINUITÉ PARFAITE DU VISAGE - ABSOLUMENT CRUCIAL : le sujet est STRICTEMENT IDENTIQUE à celui de la PARTIE 1 (MÊMES TRAITS, MÊME VISAGE, expression encore plus intense). La transformation ne concerne QUE les vêtements, le corps et les accessoires.${avatarTransformations.includes('VISAGE HUMAIN CONSERVÉ') ? ' ⚠️ Le visage reste HUMAIN et IDENTIQUE à la partie 1 - seuls les éléments Na\'vi sont ajoutés.' : ''}`);
         if (priorityReinforcement) blocks.push(priorityReinforcement);
         if (faceInstructions) blocks.push(faceInstructions);
@@ -881,8 +882,8 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         blocks.push(`⚠️ TRANSITION NATURELLE - INSTRUCTION CAPITALE ⚠️ : pendant le flash noir/blanc, elle s'est CHANGÉE COMPLÈTEMENT. La transformation a eu lieu HORS CAMÉRA - RIEN de magique ou d'instantané. Dès que l'écran s'éclaire, le résultat FINAL est déjà visible. AUCUN changement ne doit être visible pendant cette PARTIE 2. Le réalisme est PRIMORDIAL.`);
         if (finalScript) blocks.push(finalScript);
         if (dialogueText) blocks.push(dialogueText);
-        blocks.push(`GESTES DE SÉDUCTION IMMÉDIATS DÈS LE DÉBUT DE LA PARTIE 2 : ${this.userData.gestures.bisous ? 'Elle envoie UN BISOUD À LA CAMÉRA. ' : ''}${this.userData.gestures.viens ? 'Elle fait le geste "VIENS VERS MOI". ' : ''}Sourire victorieux et charmeur.`);
-        blocks.push(`NOUVELLE TENUE (DÉJÀ PORTÉE) : ${outfitText}`);
+        blocks.push(`GESTES DE SÉDUCTION IMMÉDIATS DÈS LE DÉBUT DE LA PARTIE 2 : ${this.userData.gestures.bisous ? 'Elle envoie UN BISOU À LA CAMÉRA. ' : ''}${this.userData.gestures.viens ? 'Elle fait le geste "VIENS VERS MOI". ' : ''}Sourire victorieux et charmeur.`);
+        if (!hasFantasy) blocks.push(`NOUVELLE TENUE (DÉJÀ PORTÉE) : ${outfitText}`); // mode fantastique : sa tenue remplace celle du personnage
         blocks.push(`CHEVEUX TRANSFORMÉS (DÉJÀ COLORÉS) : ${this.userData.enableFluo
             ? `CHANGEMENT COMPLET - Cheveux DÉJÀ colorés en ${this.userData.fluoColor} ${fluoIntensityText}. Intensité fluo maximale - ils brillent littéralement sous la lumière. Style : ${this.userData.hairStyle}. Cascade de couleur fluo qui scintille`
             : `Les cheveux conservent leur couleur naturelle (${this.userData.naturalHair})`}`);
@@ -894,15 +895,15 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (fantasyModes) blocks.push(fantasyModes);
         if (!hasPriorityEyes && !hasPrioritySkin && specialFeatures) blocks.push(specialFeatures);
         blocks.push(`MAQUILLAGE APPLIQUÉ (DÉJÀ FAIT) : teint parfait et lumineux, yeux intensifiés, lèvres brillantes, paillettes subtiles, peau légèrement huilée.`);
-        blocks.push(`DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
-        blocks.push(`⚡ ACTION SPÉCIALE ⚡ : ${actionAleatoire}`);
+        blocks.push(hasFantasy ? `DANSE APRÈS TRANSFORMATION : elle reprend la danse de sa transformation avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}` : `DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
+        if (!hasFantasy) blocks.push(`⚡ ACTION SPÉCIALE ⚡ : ${actionAleatoire}`);
         blocks.push(`JEUX DE SÉDUCTION ACCRUS :\n${gesturesText}`);
         blocks.push(`JEUX AVEC LA TENUE ET CHEVEUX : jeux avec les éléments de la tenue, elle passe ses mains dans ses cheveux fluo, les fait virevolter en tournant.`);
         if (floatingTexts) blocks.push(floatingTexts);
-        blocks.push(`ARRIÈRE-PLAN - DÉCOR UNIFIÉ : ${decorText}`);
+        if (!hasFantasy || this.userData.customDecor.enabled) blocks.push(`ARRIÈRE-PLAN - DÉCOR UNIFIÉ : ${decorText}`);
         if (advancedEffects) blocks.push(advancedEffects);
         blocks.push(`EFFETS SPECTACULAIRES DE BASE : au moment où l'écran s'éclaire après le flash, explosion de ${baseEffectsText}.`);
-        blocks.push(`🎬 FINALE SPECTACULAIRE (dernière seconde de la PARTIE 2) :\n⏱️ CHRONOLOGIE : SECONDES 1 à 5 danse intense, SECONDE 5 à 6 ${finale}\n🎯 INTERACTION DIRECTE : ${publicInteraction}, elle danse POUR le spectateur\n📸 MAINTIEN DE POSE (${document.getElementById('finalMaintien')?.value || '2'}s) : corps figé mais VISAGE VIVANT, yeux parcourent l'écran, respiration AMPLE, sourire ${document.getElementById('finalEmotion')?.value || 'satisfaite'}`);
+        blocks.push(`🎬 FINALE SPECTACULAIRE (dernière seconde de la PARTIE 2) :\n⏱️ CHRONOLOGIE : SECONDES 0 à 4 danse intense, SECONDE 4 à 5 ${finale}\n🎯 INTERACTION DIRECTE : ${publicInteraction}, elle danse POUR le spectateur\n📸 MAINTIEN DE POSE (${Math.min(parseFloat(document.getElementById('finalMaintien')?.value) || 1, 1)}s) : corps figé mais VISAGE VIVANT, yeux parcourent l'écran, respiration AMPLE, sourire ${document.getElementById('finalEmotion')?.value || 'satisfaite'}`);
         blocks.push(`CAMÉRA ET ÉCLAIRAGE : caméra statique (angle fixe si mode selfie), éclairage cinématographique chaleureux, spot sur elle pendant le finale.`);
         blocks.push(`RAPPEL ULTIME : transformation DÉJÀ TERMINÉE, AUCUNE métamorphose visible, le réalisme est ABSOLUMENT CRUCIAL, la FINALE doit être PARFAITE.`);
 
@@ -919,13 +920,14 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         const animalBabyMode = document.getElementById('enableAnimalBabyMode')?.checked || false;
         const mirrorMode = document.getElementById('enableMirrorMode')?.checked || false;
         const selfieMode = document.getElementById('enableSelfieMode')?.checked || false;
+        const hasFantasyConsigne = !!this.generateFantasyTransformations();
 
         let avatarLine = '';
         if (avatarMode) avatarLine = keepFace ? '\n15. MODE AVATAR : visage humain conservé' : '\n15. MODE AVATAR : transformation complète';
         let animalLine = animalMode ? '\n16. MODE ANIMAL ACTIVÉ' : '';
         let animalBabyLine = animalBabyMode ? '\n17. MODE BÉBÉ ANIMAL CÂLIN' : '';
         let mirrorLine = mirrorMode ? '\n18. MODE MIROIR - transition flash blanc' : '';
-        let selfieLine = selfieMode ? '\n19. 📱 MODE SELFIE : prompt simple "c\'est un selfie son bras reste tendue [dialogue auto-entre-guillemets] en dansant, à la 5e seconde elle embrasse l\'objectif, flash noir" - dialogue UNIQUEMENT en PARTIE 1' : '';
+        let selfieLine = selfieMode ? '\n19. 📱 MODE SELFIE : prompt simple "c\'est un selfie son bras reste tendue [dialogue auto-entre-guillemets] en dansant, à la 4e seconde elle embrasse l\'objectif, flash noir" - dialogue UNIQUEMENT en PARTIE 1' : '';
         let specialLine = '';
         if (eyesDiff && skinDiff) specialLine = '\n20. OPTIONS SPÉCIALES 8K : Yeux hétérochromie + Taches de naissance';
         else if (eyesDiff) specialLine = '\n20. OPTIONS SPÉCIALES 8K : Yeux hétérochromie';
@@ -942,8 +944,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
 8. TENUE DÉPART REMPLACÉE : Pendant le flash
 9. CHEVEUX ${this.userData.enableFluo ? 'FLUO' : 'NATURELS'}
 10. MOUVEMENTS PRÉCIS : Danse synchronisée
-11. INSPIRATION : ${country.name} - ${country.dance}
-12. TRANSFORMATION DÉJÀ ACCOMPLIE : Rien ne change pendant la PARTIE 2
+${hasFantasyConsigne ? '' : `11. INSPIRATION : ${country.name} - ${country.dance}\n`}12. TRANSFORMATION DÉJÀ ACCOMPLIE : Rien ne change pendant la PARTIE 2
 13. FINALE SPECTACULAIRE : Moment fort de la vidéo (dernière seconde)${avatarLine}${animalLine}${animalBabyLine}${mirrorLine}${selfieLine}${specialLine}`;
     }
 
