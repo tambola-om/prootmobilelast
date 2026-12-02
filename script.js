@@ -869,6 +869,13 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
 
         // Assemblage par blocs (évite les \n\n entre sections vides)
         const hasFantasy = !!fantasyModes;
+        // Danse du mode fantastique (retrouvée dans fantasyModesData d'après le nom du mode dans le bloc)
+        let fantasyDanceMoves = '';
+        if (hasFantasy && window.fantasyModesData) {
+            const fm = window.fantasyModesData;
+            const key = Object.keys(fm).find(k => fm[k]?.name && fantasyModes.toUpperCase().includes(String(fm[k].name).toUpperCase()));
+            if (key && fm[key].danceMoves?.part2) fantasyDanceMoves = fm[key].danceMoves.part2.join('\n- ');
+        }
         const blocks = [];
         blocks.push(`Suite de la transition - DEUXIÈME PARTIE de 5 secondes (durée totale de la vidéo : 10 secondes).`);
         blocks.push(`CONTINUITÉ PARFAITE DU VISAGE - ABSOLUMENT CRUCIAL : le sujet est STRICTEMENT IDENTIQUE à celui de la PARTIE 1 (MÊMES TRAITS, MÊME VISAGE, expression encore plus intense). La transformation ne concerne QUE les vêtements, le corps et les accessoires.${avatarTransformations.includes('VISAGE HUMAIN CONSERVÉ') ? ' ⚠️ Le visage reste HUMAIN et IDENTIQUE à la partie 1 - seuls les éléments Na\'vi sont ajoutés.' : ''}`);
@@ -895,7 +902,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (fantasyModes) blocks.push(fantasyModes);
         if (!hasPriorityEyes && !hasPrioritySkin && specialFeatures) blocks.push(specialFeatures);
         blocks.push(`MAQUILLAGE APPLIQUÉ (DÉJÀ FAIT) : teint parfait et lumineux, yeux intensifiés, lèvres brillantes, paillettes subtiles, peau légèrement huilée.`);
-        blocks.push(hasFantasy ? `DANSE APRÈS TRANSFORMATION : elle reprend la danse de sa transformation avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}` : `DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
+        blocks.push(hasFantasy ? `DANSE APRÈS TRANSFORMATION : elle reprend la danse de sa transformation avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}${fantasyDanceMoves ? '\n- ' + fantasyDanceMoves : ''}` : `DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
         if (!hasFantasy) blocks.push(`⚡ ACTION SPÉCIALE ⚡ : ${actionAleatoire}`);
         blocks.push(`JEUX DE SÉDUCTION ACCRUS :\n${gesturesText}`);
         blocks.push(`JEUX AVEC LA TENUE ET CHEVEUX : jeux avec les éléments de la tenue, elle passe ses mains dans ses cheveux fluo, les fait virevolter en tournant.`);
