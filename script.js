@@ -889,7 +889,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         blocks.push(`⚠️ TRANSITION NATURELLE - INSTRUCTION CAPITALE ⚠️ : pendant le flash noir/blanc, elle s'est CHANGÉE COMPLÈTEMENT. La transformation a eu lieu HORS CAMÉRA - RIEN de magique ou d'instantané. Dès que l'écran s'éclaire, le résultat FINAL est déjà visible. AUCUN changement ne doit être visible pendant cette PARTIE 2. Le réalisme est PRIMORDIAL.`);
         if (finalScript) blocks.push(finalScript);
         if (dialogueText) blocks.push(dialogueText);
-        blocks.push(`GESTES DE SÉDUCTION IMMÉDIATS DÈS LE DÉBUT DE LA PARTIE 2 : ${this.userData.gestures.bisous ? 'Elle envoie UN BISOU À LA CAMÉRA. ' : ''}${this.userData.gestures.viens ? 'Elle fait le geste "VIENS VERS MOI". ' : ''}Sourire victorieux et charmeur.`);
+        blocks.push(`GESTES DE SÉDUCTION IMMÉDIATS DÈS LE DÉBUT DE LA PARTIE 2 : ${!isMirror && this.userData.gestures.bisous ? 'Elle envoie UN BISOU À LA CAMÉRA. ' : ''}${!isMirror && this.userData.gestures.viens ? 'Elle fait le geste "VIENS VERS MOI". ' : ''}Sourire victorieux et charmeur.`);
         if (!hasFantasy) blocks.push(`NOUVELLE TENUE (DÉJÀ PORTÉE) : ${outfitText}`); // mode fantastique : sa tenue remplace celle du personnage
         blocks.push(`CHEVEUX TRANSFORMÉS (DÉJÀ COLORÉS) : ${this.userData.enableFluo
             ? `CHANGEMENT COMPLET - Cheveux DÉJÀ colorés en ${this.userData.fluoColor} ${fluoIntensityText}. Intensité fluo maximale - ils brillent littéralement sous la lumière. Style : ${this.userData.hairStyle}. Cascade de couleur fluo qui scintille`
@@ -899,7 +899,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
         if (animalTransformations) blocks.push(animalTransformations);
         if (animalBabyMode) blocks.push(animalBabyMode);
         if (mirrorMode) blocks.push(mirrorMode);
-        if (fantasyModes) blocks.push(fantasyModes);
+        if (fantasyModes) blocks.push(this.userData.customDecor.enabled ? fantasyModes.split('\n').filter(l => !l.trim().startsWith('🌌 DÉCOR')).join('\n') : fantasyModes);
         if (!hasPriorityEyes && !hasPrioritySkin && specialFeatures) blocks.push(specialFeatures);
         blocks.push(`MAQUILLAGE APPLIQUÉ (DÉJÀ FAIT) : teint parfait et lumineux, yeux intensifiés, lèvres brillantes, paillettes subtiles, peau légèrement huilée.`);
         blocks.push(hasFantasy ? `DANSE APRÈS TRANSFORMATION : elle reprend la danse de sa transformation avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}${fantasyDanceMoves ? '\n- ' + fantasyDanceMoves : ''}` : `DANSE APRÈS TRANSFORMATION : elle reprend sa danse ${country.dance} avec une énergie décuplée.${animalBabyDanceInstructions ? '\n' + animalBabyDanceInstructions : ''}    - ${danceMovesText}`);
@@ -947,7 +947,7 @@ IMPORTANT - PRÉPARATION POUR LA PARTIE 2 : Pendant ce flash blanc, elle se chan
 4. YEUX 8K : Iris détaillés, film lacrymal, vaisseaux sanguins visibles
 5. SILENCE TOTAL : Pas un mot (sauf script activé)
 6. SÉDUCTION MAGNÉTIQUE : Regards intenses, gestes sensuels
-7. GESTES DIRECTS : ${this.userData.gestures.bisous ? 'BISOUS' : ''} ${this.userData.gestures.viens ? 'et VIENS' : ''}
+7. GESTES DIRECTS : ${mirrorMode ? 'regards et sourires (pas de gestes des mains, mode miroir)' : `${this.userData.gestures.bisous ? 'BISOUS' : ''} ${this.userData.gestures.viens ? 'et VIENS' : ''}`}
 8. TENUE DÉPART REMPLACÉE : Pendant le flash
 9. CHEVEUX ${this.userData.enableFluo ? 'FLUO' : 'NATURELS'}
 10. MOUVEMENTS PRÉCIS : Danse synchronisée
