@@ -60,7 +60,7 @@
                 "- Jeux accentués avec ses cheveux fluo"
             ],
             replace: [
-                [", 5-6s FINALE dernier câlin + regard caméra + FREEZE", ", 5-6s FINALE (voir plus bas)"]
+                [", 4-5s FINALE dernier câlin + regard caméra + FREEZE", ", 4-5s FINALE (voir plus bas)"]
             ]
         },
         { // NIVEAU 2 - risque faible : les consignes finales répètent le corps du prompt
@@ -130,6 +130,60 @@
         return { text: lines.join('\n'), applied };
     }
 
+
+    // ======================= MODE FANTASTIQUE vs PERSONNAGE =======================
+    // Si un mode fantastique (vampire, loup-garou…) est actif, sa tenue / sa danse / son décor
+    // remplacent ceux du personnage, pour éviter deux tenues et deux décors contradictoires dans le prompt.
+    function resolveFantasyConflict(text) {
+        if (!text.includes('✨ TRANSFORMATION FANTASTIQUE')) return text;
+        const lines = text.split('\n');
+        const out = [];
+        let skipDanceMoves = false;
+        for (const l of lines) {
+            const t = l.trim();
+            if (skipDanceMoves) {
+                if (t.startsWith('- ') && !t.startsWith('- Danse ADAPTÉE')) continue;
+                skipDanceMoves = false;
+            }
+            if (t.startsWith('NOUVELLE TENUE (DÉJÀ PORTÉE)')) continue;           // tenue du mode fantastique à la place
+            if (t.startsWith('ARRIÈRE-PLAN - DÉCOR UNIFIÉ')) continue;              // décor du mode fantastique à la place
+            if (/^\d+\. INSPIRATION :/.test(t)) continue;                           // consigne "inspiration" du personnage
+            if (t.startsWith('DANSE APRÈS TRANSFORMATION :')) {
+                out.push('DANSE APRÈS TRANSFORMATION : elle reprend la danse de sa transformation avec une énergie décuplée.');
+                skipDanceMoves = true;
+                continue;
+            }
+            out.push(l);
+        }
+        return out.join('\n');
+    }
+
+    // ======================= FINITIONS =======================
+    const TYPOS = [
+        ['UN BISOUD À LA CAMÉRA', 'UN BISOU À LA CAMÉRA'],
+        ['suivit d\'un clin', 'suivi d\'un clin'],
+        ['sourire satisfaite', 'sourire satisfait'],
+        ['sourire coquine', 'sourire coquin']
+    ];
+
+    // Renumérote les consignes à la suite (1, 2, 3…) après les retraits
+    function renumberConsignes(text) {
+        const lines = text.split('\n');
+        const start = lines.findIndex(l => l.trim().startsWith('CONSIGNES DE COHÉRENCE ABSOLUE'));
+        if (start === -1) return text;
+        let n = 1;
+        for (let i = start + 1; i < lines.length; i++) {
+            if (/^\d+\. /.test(lines[i].trim())) lines[i] = lines[i].trim().replace(/^\d+\. /, (n++) + '. ');
+        }
+        return lines.join('\n');
+    }
+
+    function polish(text) {
+        let t = text;
+        for (const [a, b] of TYPOS) t = t.split(a).join(b);
+        return renumberConsignes(t);
+    }
+
     function dedupePrompt(text) {
         if (!text) return '';
         const lines = text.split('\n');
@@ -163,10 +217,10 @@
         const patched = function () {
             const res = original.apply(this, arguments);
             res.fullOriginal = res.full;
-            res.full = dedupePrompt(res.full);
+            res.full = dedupePrompt(res.full); // (le conflit personnage/mode fantastique est réglé dans script.js)
             const afterDedupe = res.full.length;
             const r = shrinkToTarget(res.full);
-            res.full = r.text;
+            res.full = polish(r.text);
             console.log(`🧹 Doublons supprimés : ${res.fullOriginal.length} → ${afterDedupe} caractères`);
             if (MAX_CHARS) {
                 console.log(`🎯 Objectif ${MAX_CHARS} : ${r.text.length} caractères` + (r.applied.length ? ` (niveaux appliqués : ${r.applied.join(' + ')})` : ' (aucune réduction supplémentaire nécessaire)'));
