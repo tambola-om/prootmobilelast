@@ -41,6 +41,95 @@
         }
     ];
 
+
+    // ======================= OBJECTIF DE LONGUEUR =======================
+    // Le script réduit le prompt complet niveau par niveau JUSQU'À passer sous MAX_CHARS.
+    // Mettre MAX_CHARS = 0 pour désactiver. Mettre MAX_LEVEL = 1 pour n'autoriser que le niveau sans risque.
+    const MAX_CHARS = 9999;
+    const MAX_LEVEL = 4;
+
+    // Chaque niveau = lignes retirées (texte exact, ou début de ligne si la valeur finit par "…").
+    const LEVELS = [
+        { // NIVEAU 1 - quasi sans risque : l'information est déjà dite ailleurs
+            name: 'Répétitions exactes',
+            lines: [
+                "Regards complices et coquins",
+                "- Elle fixe la caméra droit dans les yeux",
+                "- Reflets naturels dans les yeux qui donnent de la vie au regard",
+                "- Asymétries naturelles du visage conservées (pas de symétrie parfaite)",
+                "- Jeux accentués avec ses cheveux fluo"
+            ],
+            replace: [
+                [", 5-6s FINALE dernier câlin + regard caméra + FREEZE", ", 5-6s FINALE (voir plus bas)"]
+            ]
+        },
+        { // NIVEAU 2 - risque faible : les consignes finales répètent le corps du prompt
+            name: 'Consignes qui répètent le prompt',
+            lines: [
+                "1. VISAGE IDENTIQUE…", "2. TRANSITION NATURELLE…", "3. RENDU ULTRA-RÉALISTE…", "4. YEUX 8K…",
+                "10. MOUVEMENTS PRÉCIS…", "12. TRANSFORMATION DÉJÀ ACCOMPLIE…", "13. FINALE SPECTACULAIRE…",
+                "- Reflets humides qui bougent avec le regard"
+            ]
+        },
+        { // NIVEAU 3 - risque moyen : micro-détails de réalisme (le rendu peut être un peu moins "pores et veines")
+            name: 'Micro-détails de réalisme',
+            lines: [
+                "- Transparence au bord des dents quand éclairées",
+                "- Salive aux commissures quand elle sourit largement",
+                "- Petites cicatrices/imperfections naturelles sur les doigts",
+                "- Cuticules autour des ongles visibles",
+                "- La peau des mains est texturée différemment du visage",
+                "- Plis des jointures marqués",
+                "- La lèvre inférieure a une texture différente de la lèvre supérieure",
+                "- Très légères craquelures naturelles (invisibles à l'œil nu mais perceptibles en texture)",
+                "- Poils de duvet très fins visibles sur les joues et contour du visage",
+                "- Le ventre se soulève très légèrement",
+                "- La respiration influence la posture de façon infime",
+                "- Au clignement, les cils s'entremêlent légèrement avant de se séparer",
+                "- La circulation sanguine donne des nuances changeantes selon l'éclairage",
+                "- Pulsation sanguine très subtile visible aux tempes"
+            ]
+        },
+        { // NIVEAU 4 - risque plus élevé : sections entières (dents, respiration) supprimées
+            name: 'Sections dents + respiration',
+            sections: ["DENTS NATURELLES (si sourire) :", "RESPIRATION ET VIE :"]
+        }
+    ];
+
+    function matches(line, pattern) {
+        return pattern.endsWith('…') ? line.startsWith(pattern.slice(0, -1)) : line === pattern;
+    }
+
+    function applyLevel(lines, level) {
+        let out = lines;
+        if (level.lines) out = out.filter(l => !level.lines.some(p => matches(l.trim(), p)));
+        if (level.replace) out = out.map(l => level.replace.reduce((acc, [a, b]) => acc.split(a).join(b), l));
+        if (level.sections) {
+            const res = [];
+            let skipping = false;
+            for (const l of out) {
+                if (level.sections.includes(l.trim())) { skipping = true; continue; }
+                if (skipping && l.trim().startsWith('- ')) continue;
+                skipping = false;
+                res.push(l);
+            }
+            out = res;
+        }
+        return out;
+    }
+
+    function shrinkToTarget(text) {
+        if (!MAX_CHARS || text.length <= MAX_CHARS) return { text, applied: [] };
+        let lines = text.split('\n');
+        const applied = [];
+        for (let i = 0; i < Math.min(MAX_LEVEL, LEVELS.length); i++) {
+            lines = applyLevel(lines, LEVELS[i]);
+            applied.push(LEVELS[i].name);
+            if (lines.join('\n').length <= MAX_CHARS) break;
+        }
+        return { text: lines.join('\n'), applied };
+    }
+
     function dedupePrompt(text) {
         if (!text) return '';
         const lines = text.split('\n');
@@ -75,7 +164,14 @@
             const res = original.apply(this, arguments);
             res.fullOriginal = res.full;
             res.full = dedupePrompt(res.full);
-            console.log(`🧹 Doublons supprimés : ${res.fullOriginal.length} → ${res.full.length} caractères (-${res.fullOriginal.length - res.full.length})`);
+            const afterDedupe = res.full.length;
+            const r = shrinkToTarget(res.full);
+            res.full = r.text;
+            console.log(`🧹 Doublons supprimés : ${res.fullOriginal.length} → ${afterDedupe} caractères`);
+            if (MAX_CHARS) {
+                console.log(`🎯 Objectif ${MAX_CHARS} : ${r.text.length} caractères` + (r.applied.length ? ` (niveaux appliqués : ${r.applied.join(' + ')})` : ' (aucune réduction supplémentaire nécessaire)'));
+                if (r.text.length > MAX_CHARS) console.warn(`⚠️ Encore ${r.text.length - MAX_CHARS} caractères au-dessus de l'objectif : désactivez des options (mode, effets, texte magique) ou demandez un niveau supplémentaire.`);
+            }
             return res;
         };
         patched.__deduped = true;
